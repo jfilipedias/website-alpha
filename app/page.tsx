@@ -1,3 +1,4 @@
+import { ClientLogos } from "@/components/client-logos";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 
@@ -11,6 +12,7 @@ export default function Home() {
             Ômega
           </h1>
         </section>
+        <ClientLogos />
         <section
           id="recursos"
           className="min-h-svh bg-surface-muted px-6 pt-44"

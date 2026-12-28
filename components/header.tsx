@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavigationMenu as Menu } from "@base-ui/react/navigation-menu";
 
 import { cta, login, sections, socials } from "./navigation";
@@ -16,12 +16,13 @@ export function Header() {
   const container = useRef<HTMLDivElement>(null);
 
   return (
-    <header className="fixed inset-x-3 top-4 z-50 mx-auto max-h-[calc(100dvh-2rem)] max-w-230 overflow-auto rounded-[26px] border border-surface/60 bg-surface/96 shadow-[0_8px_32px_-8px] shadow-inverse/15 backdrop-blur-xl">
+    <header className="fixed inset-x-3 top-4 z-50 mx-auto max-h-[calc(100dvh-2rem)] max-w-230 overflow-auto rounded-[26px] border border-surface/60 bg-surface/65 shadow-[0_8px_32px_-8px] shadow-inverse/15 backdrop-blur-xl">
+      <MobileNavigation />
       <Menu.Root
         aria-label="Principal"
         delay={0}
         closeDelay={120}
-        className="text-sm font-normal text-foreground md:text-base/5"
+        className="hidden text-base/5 font-normal text-foreground md:block"
         onValueChange={(value, details) => {
           // Keep the menu open on the first mouse click after hovering.
           if (
@@ -37,7 +38,7 @@ export function Header() {
         }}
       >
         <Menu.List
-          className="flex flex-wrap items-center justify-between
+          className="flex items-center justify-between
             [&:has(.nav-label[aria-expanded=true])_.nav-label:not([aria-expanded=true])]:text-secondary
             [&:has(.nav-label:focus-visible)_.nav-label:not(:focus-visible)]:text-secondary
             [@media(hover:hover)]:[&:has(.nav-label:hover)_.nav-label]:text-secondary
@@ -45,15 +46,10 @@ export function Header() {
         >
           <Menu.Item className="ml-5">
             <Menu.Link render={<Link href="/" />}>
-              <Image
-                src="/logo.svg"
-                alt="Alpha Sistemas"
-                width={82}
-                height={28}
-              />
+              <Brand />
             </Menu.Link>
           </Menu.Item>
-          <Menu.Item className="order-1 flex w-full justify-evenly pb-2 md:order-0 md:w-auto md:gap-6 md:pb-0">
+          <Menu.Item className="flex gap-6">
             {sections.map(({ name, href }) => (
               <Menu.Link key={href} href={href} className={navLink}>
                 {name}
@@ -90,10 +86,7 @@ export function Header() {
             <Menu.Link render={<Link href={login.href} />} className={navLink}>
               {login.name}
             </Menu.Link>
-            <Menu.Link
-              render={<Link href={cta.href} />}
-              className={`${interaction} rounded-full bg-action px-3 py-2 font-semibold text-on-action hover:bg-action-hover focus-visible:bg-action-hover active:bg-action-pressed sm:px-4`}
-            >
+            <Menu.Link render={<Link href={cta.href} />} className={ctaStyle}>
               {cta.name}
             </Menu.Link>
           </Menu.Item>
@@ -113,5 +106,146 @@ export function Header() {
         </Menu.Portal>
       </Menu.Root>
     </header>
+  );
+}
+
+const ctaStyle = `${interaction} rounded-full bg-action px-3 py-2 font-semibold text-on-action hover:bg-action-hover focus-visible:bg-action-hover active:bg-action-pressed sm:px-4`;
+
+function Brand() {
+  return <Image src="/logo.svg" alt="Alpha Sistemas" width={82} height={28} />;
+}
+
+function Chevron() {
+  return (
+    <svg
+      aria-hidden="true"
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
+      fill="none"
+      className="group-open:-rotate-90"
+    >
+      <path
+        d="m6 3 6 6-6 6"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function MobileNavigation() {
+  const [open, setOpen] = useState(false);
+  const nav = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    function close() {
+      setOpen(false);
+    }
+    function dismiss(event: Event) {
+      if (event.target instanceof Node && !nav.current?.contains(event.target))
+        close();
+    }
+    desktop.addEventListener("change", close);
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, [open]);
+
+  return (
+    <nav
+      ref={nav}
+      aria-label="Principal"
+      className="md:hidden"
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+      onClick={(event) => {
+        if (event.target instanceof Element && event.target.closest("a"))
+          setOpen(false);
+      }}
+    >
+      <div className="flex items-center gap-1 py-1 pr-1 pl-4 text-sm">
+        <Link href="/" className={`${interaction} mr-auto`}>
+          <Brand />
+        </Link>
+        <Link href={cta.href} className={ctaStyle}>
+          {cta.name}
+        </Link>
+        <button
+          type="button"
+          ref={toggle}
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          className={`${interaction} grid size-11 cursor-pointer place-items-center rounded-full`}
+          onClick={() => setOpen(!open)}
+        >
+          <svg
+            aria-hidden="true"
+            width="20"
+            height="20"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <path d={open ? "M2 10h16" : "M2 7h16M2 13h16"} />
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-menu" hidden={!open} className="space-y-2 px-3 pt-1 pb-3">
+        {sections.map(({ name, href }) => (
+          <a
+            key={href}
+            href={href}
+            className={`${interaction} flex items-center justify-between rounded-2xl bg-surface/65 px-4 py-3 hover:bg-surface`}
+          >
+            {name}
+            <Chevron />
+          </a>
+        ))}
+        <details className="group rounded-2xl bg-surface/65">
+          <summary
+            className={`${interaction} flex cursor-pointer list-none items-center justify-between rounded-2xl px-4 py-3 [&::-webkit-details-marker]:hidden`}
+          >
+            Redes sociais{" "}
+            <span className="rotate-90 group-open:rotate-0">
+              <Chevron />
+            </span>
+          </summary>
+          <div className="mx-4 border-t border-foreground/10 py-1">
+            {socials.map(({ name, href, icon }) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${interaction} flex min-h-11 items-center gap-3 rounded-lg font-semibold hover:text-action-hover`}
+              >
+                <Image src={icon} width={20} height={20} alt="" />
+                {name}
+              </a>
+            ))}
+          </div>
+        </details>
+        <Link
+          href={login.href}
+          className={`${interaction} block rounded-2xl bg-inverse py-3 text-center font-semibold text-on-inverse-strong`}
+        >
+          {login.name}
+        </Link>
+      </div>
+    </nav>
   );
 }
