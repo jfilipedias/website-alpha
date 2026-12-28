@@ -1,4 +1,4 @@
-import Header from "@/components/header";
+import { Header } from "@/components/header";
 
 export default function Home() {
   return (
@@ -6,10 +6,14 @@ export default function Home() {
       <Header />
       <main>
         <section id="omega" className="min-h-svh px-6 pt-44">
-          <h1 className="mx-auto max-w-4xl text-5xl font-semibold tracking-tight">Ômega</h1>
+          <h1 className="mx-auto max-w-4xl text-5xl font-semibold tracking-tight">
+            Ômega
+          </h1>
         </section>
         <section id="recursos" className="min-h-svh px-6 pt-44">
-          <h2 className="mx-auto max-w-4xl text-4xl font-semibold tracking-tight">Recursos</h2>
+          <h2 className="mx-auto max-w-4xl text-4xl font-semibold tracking-tight">
+            Recursos
+          </h2>
         </section>
       </main>
     </div>
