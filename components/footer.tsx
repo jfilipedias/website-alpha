@@ -4,9 +4,9 @@ import { cacheLife } from "next/cache";
 import { cta, login, sections, socials, supportChat } from "./navigation";
 
 const heading =
-  "mb-4 border-b border-white/15 pb-3 text-sm font-semibold uppercase text-white";
+  "mb-4 border-b border-divider-inverse/20 pb-3 text-sm font-semibold uppercase text-on-inverse-strong";
 const link =
-  "inline-flex min-h-8 items-center gap-2 rounded-sm hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-safe:transition-colors";
+  "inline-flex min-h-8 items-center gap-2 rounded-sm hover:text-on-inverse-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-inverse-strong motion-safe:transition-colors";
 
 export async function Footer() {
   "use cache";
@@ -18,7 +18,7 @@ export async function Footer() {
   }).format(new Date());
 
   return (
-    <footer className="relative isolate mx-3 overflow-hidden rounded-t-3xl bg-neutral-950 px-5 py-8 text-sm text-neutral-300 sm:mx-4 sm:px-8 lg:px-[5vw] lg:pt-12">
+    <footer className="relative isolate mx-3 overflow-hidden rounded-t-3xl bg-inverse px-5 py-8 text-sm text-on-inverse sm:mx-4 sm:px-8 lg:px-[5vw] lg:pt-12">
       <div className="grid grid-cols-2 items-start gap-x-5 gap-y-8 sm:gap-10 md:grid-cols-3 lg:grid-cols-4">
         <div className="col-span-full lg:col-span-1">
           <Link href="/" className={link}>
@@ -31,7 +31,7 @@ export async function Footer() {
             />
           </Link>
           <p className="mt-4 max-w-52 text-base/6 text-balance">
-            Onde a tecnologia impulsiona a gestão.
+            Onde a tecnologia impulsiona a sua empresa.
           </p>
         </div>
         <nav aria-labelledby="footer-navigation">
@@ -102,9 +102,9 @@ export async function Footer() {
           </ul>
         </section>
       </div>
-      <div className="mt-10 grid gap-4 border-t border-white/15 pt-5 text-sm/6 text-neutral-400 md:grid-cols-2 md:gap-10">
+      <div className="mt-10 grid gap-4 border-t border-divider-inverse/20 pt-5 text-sm/6 text-on-inverse-muted md:grid-cols-2 md:gap-10">
         <div>
-          <p className="text-neutral-300">
+          <p className="text-on-inverse">
             Alpha Sistemas Desenvolvimento e Consultoria de Software Ltda
           </p>
           <p>CNPJ 34.106.688/0001-00</p>

@@ -1,19 +1,59 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --green-50: #eafaee;
+  --green-500: #00a859;
+  --green-600: #0b7d42;
+  --green-700: #0f6536;
+  --green-800: #104c29;
+
+  --purple-50: #f6f4fe;
+  --purple-100: #e5dffd;
+  --purple-600: #7400e1;
+  --purple-800: #481b88;
+
+  --gray-50: #fdfdfc;
+  --gray-100: #faf9f8;
+  --gray-200: #d6d4d2;
+  --gray-400: #aba9a7;
+  --gray-600: #585654;
+  --gray-900: #282725;
+  --gray-950: #161514;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-brand: var(--green-500);
+  --color-action-subtle: var(--green-50);
+  --color-action: var(--green-600);
+  --color-action-hover: var(--green-700);
+  --color-action-pressed: var(--green-800);
+  --color-focus: var(--green-700);
+  --color-on-action: #fff;
+
+  --color-product-surface: var(--purple-50);
+  --color-product: var(--purple-600);
+
+  --color-background: var(--gray-50);
+  --color-surface: var(--gray-50);
+  --color-surface-muted: var(--gray-100);
+  --color-foreground: var(--gray-900);
+  --color-secondary: var(--gray-600);
+  --color-inverse: var(--gray-950);
+  --color-on-inverse: var(--gray-200);
+  --color-on-inverse-muted: var(--gray-400);
+  --color-on-inverse-strong: var(--gray-50);
+  --color-divider-inverse: var(--gray-200);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  @apply bg-background text-foreground;
   font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: var(--purple-100);
+  color: var(--purple-800);
 }

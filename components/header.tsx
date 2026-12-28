@@ -8,7 +8,7 @@ import { NavigationMenu as Menu } from "@base-ui/react/navigation-menu";
 import { cta, login, sections, socials } from "./navigation";
 
 const interaction =
-  "motion-safe:transition-colors motion-safe:duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800";
+  "motion-safe:transition-colors motion-safe:duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 const navLink = `${interaction} nav-label rounded-md py-2`;
 
 export function Header() {
@@ -16,12 +16,12 @@ export function Header() {
   const container = useRef<HTMLDivElement>(null);
 
   return (
-    <header className="fixed inset-x-3 top-4 z-50 mx-auto max-h-[calc(100dvh-2rem)] max-w-230 overflow-auto rounded-[26px] border border-white/60 bg-white/45 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.15)] backdrop-blur-xl">
+    <header className="fixed inset-x-3 top-4 z-50 mx-auto max-h-[calc(100dvh-2rem)] max-w-230 overflow-auto rounded-[26px] border border-surface/60 bg-surface/96 shadow-[0_8px_32px_-8px] shadow-inverse/15 backdrop-blur-xl">
       <Menu.Root
         aria-label="Principal"
         delay={0}
         closeDelay={120}
-        className="text-sm font-normal text-neutral-900 md:text-base/5"
+        className="text-sm font-normal text-foreground md:text-base/5"
         onValueChange={(value, details) => {
           // Keep the menu open on the first mouse click after hovering.
           if (
@@ -38,9 +38,9 @@ export function Header() {
       >
         <Menu.List
           className="flex flex-wrap items-center justify-between
-            [&:has(.nav-label[aria-expanded=true])_.nav-label:not([aria-expanded=true])]:text-[#171717]/45
-            [&:has(.nav-label:focus-visible)_.nav-label:not(:focus-visible)]:text-[#171717]/45
-            [@media(hover:hover)]:[&:has(.nav-label:hover)_.nav-label]:text-[#171717]/45
+            [&:has(.nav-label[aria-expanded=true])_.nav-label:not([aria-expanded=true])]:text-secondary
+            [&:has(.nav-label:focus-visible)_.nav-label:not(:focus-visible)]:text-secondary
+            [@media(hover:hover)]:[&:has(.nav-label:hover)_.nav-label]:text-secondary
             [@media(hover:hover)]:[&:has(.nav-label:hover)_.nav-label:hover]:text-inherit"
         >
           <Menu.Item className="ml-5">
@@ -72,13 +72,13 @@ export function Header() {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`${interaction} rounded-[13px] bg-white/55 p-3 hover:bg-white hover:text-emerald-800 focus-visible:bg-white focus-visible:text-emerald-800 active:bg-emerald-50`}
+                    className={`${interaction} rounded-[13px] bg-surface/55 p-3 hover:bg-surface hover:text-action-hover focus-visible:bg-surface focus-visible:text-action-hover active:bg-action-subtle`}
                   >
                     <span className="flex items-center gap-2 font-semibold">
                       <Image src={icon} alt="" width={24} height={24} />
                       {name}
                     </span>
-                    <span className="mt-1 block text-sm font-normal text-neutral-600 md:mt-4">
+                    <span className="mt-1 block text-sm font-normal text-secondary md:mt-4">
                       {description}
                     </span>
                   </Menu.Link>
@@ -92,7 +92,7 @@ export function Header() {
             </Menu.Link>
             <Menu.Link
               render={<Link href={cta.href} />}
-              className={`${interaction} rounded-full bg-emerald-800 px-3 py-2 font-semibold text-white hover:bg-emerald-700 focus-visible:bg-emerald-700 active:bg-emerald-950 sm:px-4`}
+              className={`${interaction} rounded-full bg-action px-3 py-2 font-semibold text-on-action hover:bg-action-hover focus-visible:bg-action-hover active:bg-action-pressed sm:px-4`}
             >
               {cta.name}
             </Menu.Link>
