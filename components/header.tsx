@@ -5,26 +5,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { NavigationMenu as Menu } from "@base-ui/react/navigation-menu";
 
-const socials = [
-  {
-    name: "Instagram",
-    href: "https://www.instagram.com/alphasistemas",
-    description: "Acompanhe as novidades da Alpha Sistemas.",
-    icon: "/icons/instagram.svg",
-  },
-  {
-    name: "YouTube",
-    href: "https://www.youtube.com/channel/UC7Uy4N1eS6OEKyRi3NEchMg",
-    description: "Veja como usar o Ômega em vídeos e tutoriais.",
-    icon: "/icons/youtube.svg",
-  },
-  {
-    name: "WhatsApp",
-    href: "https://api.whatsapp.com/send/?phone=558533119290",
-    description: "Tire suas dúvidas com nossa equipe.",
-    icon: "/icons/whatsapp.svg",
-  },
-];
+import { cta, login, sections, socials } from "./navigation";
 
 const interaction =
   "motion-safe:transition-colors motion-safe:duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800";
@@ -73,12 +54,11 @@ export function Header() {
             </Menu.Link>
           </Menu.Item>
           <Menu.Item className="order-1 flex w-full justify-evenly pb-2 md:order-0 md:w-auto md:gap-6 md:pb-0">
-            <Menu.Link href="#omega" className={navLink}>
-              Ômega
-            </Menu.Link>
-            <Menu.Link href="#recursos" className={navLink}>
-              Recursos
-            </Menu.Link>
+            {sections.map(({ name, href }) => (
+              <Menu.Link key={href} href={href} className={navLink}>
+                {name}
+              </Menu.Link>
+            ))}
             <Menu.Trigger
               className={`${navLink} inline-flex cursor-pointer items-center gap-1`}
             >
@@ -107,14 +87,14 @@ export function Header() {
             </Menu.Content>
           </Menu.Item>
           <Menu.Item className="flex items-center gap-3 p-1.75">
-            <Menu.Link render={<Link href="/login" />} className={navLink}>
-              Entrar
+            <Menu.Link render={<Link href={login.href} />} className={navLink}>
+              {login.name}
             </Menu.Link>
             <Menu.Link
-              render={<Link href="#" />}
+              render={<Link href={cta.href} />}
               className={`${interaction} rounded-full bg-emerald-800 px-3 py-2 font-semibold text-white hover:bg-emerald-700 focus-visible:bg-emerald-700 active:bg-emerald-950 sm:px-4`}
             >
-              Contratar
+              {cta.name}
             </Menu.Link>
           </Menu.Item>
         </Menu.List>

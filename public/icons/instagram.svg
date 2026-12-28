@@ -7,9 +7,13 @@
     </linearGradient>
   </defs>
   <rect width="24" height="24" rx="8" fill="url(#gradient)" />
-  <g fill="none" stroke="white" stroke-width="1.8">
-    <rect x="4" y="4" width="16" height="16" rx="5" />
-    <circle cx="12" cy="12" r="3.8" />
+  <g color="white" transform="translate(2.4 2.4) scale(.8)">
+    <g id="glyph">
+      <g fill="none" stroke="currentColor" stroke-width="2.25">
+        <rect x="2" y="2" width="20" height="20" rx="6.25" />
+        <circle cx="12" cy="12" r="4.75" />
+      </g>
+      <circle cx="18.25" cy="5.75" r="1.25" fill="currentColor" />
+    </g>
   </g>
-  <circle cx="17" cy="7" r="1" fill="white" />
 </svg>
